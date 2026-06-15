@@ -1,0 +1,35 @@
+id,problem,reference_code
+1,"Write a Python function to calculate Fibonacci number.","def fibonacci(n):
+    if n < 0:
+        raise ValueError('n must be non-negative')
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b"
+2,"Write a Python function to check if a string is a palindrome.","def is_palindrome(text):
+    cleaned = ''.join(char.lower() for char in text if char.isalnum())
+    return cleaned == cleaned[::-1]"
+3,"Write a Python function to calculate factorial.","def factorial(n):
+    if n < 0:
+        raise ValueError('n must be non-negative')
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result"
+4,"Write a Python function to perform binary search.","def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1"
+5,"Write a Python function to safely divide two numbers.","def safe_divide(a, b):
+    if b == 0:
+        return None
+    return a / b"
